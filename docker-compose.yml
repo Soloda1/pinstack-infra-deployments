@@ -48,6 +48,8 @@ services:
     depends_on:
       user-migrator:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
     volumes:
       - ../pinstack-user-service/config:/app/config
     environment:
@@ -176,6 +178,8 @@ services:
     depends_on:
       post-migrator:
         condition: service_completed_successfully
+      redis:
+        condition: service_healthy
       user-service:
         condition: service_started
     volumes:
@@ -533,6 +537,20 @@ services:
         max-file: "10"
 
 
+
+
+  ######################
+  # Redis (User and Post cache)
+  ######################
+  redis:
+    image: redis:7-alpine
+    networks:
+      - pinstack
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 
 volumes:
   user_postgres_data:
