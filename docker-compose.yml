@@ -1,3 +1,7 @@
+# Bound DNS waits for optional gRPC service-config lookups in the dev network.
+x-grpc-dns-options: &grpc-dns-options
+  - "timeout:1"
+
 services:
   ######################
   # Postgres (user-service)
@@ -106,6 +110,7 @@ services:
     command: ./migrator -command up
 
   auth-service:
+    dns_opt: *grpc-dns-options
     container_name: pinstack-auth-service
     build:
       context: ../pinstack-auth-service
@@ -171,6 +176,7 @@ services:
     command: ./migrator -command up
 
   post-service:
+    dns_opt: *grpc-dns-options
     container_name: pinstack-post-service
     build:
       context: ../pinstack-post-service
@@ -238,6 +244,7 @@ services:
     command: ./migrator -command up
 
   relation-service:
+    dns_opt: *grpc-dns-options
     container_name: pinstack-relation-service
     build:
       context: ../pinstack-relation-service
@@ -267,6 +274,7 @@ services:
   # API Gateway
   ##################
   api-gateway:
+    dns_opt: *grpc-dns-options
     container_name: pinstack-api-gateway
     build:
       context: ../pinstack-api-gateway
@@ -509,6 +517,7 @@ services:
     command: ./migrator -command up
 
   notification-service:
+    dns_opt: *grpc-dns-options
     container_name: pinstack-notification-service
     build:
       context: ../pinstack-notification-service
