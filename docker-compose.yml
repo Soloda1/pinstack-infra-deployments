@@ -7,7 +7,7 @@ services:
   # Postgres (user-service)
   ######################
   user-db:
-    image: postgres:16-alpine
+    image: &postgres-image postgres:16.16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
     container_name: pinstack-user-db
     environment:
       POSTGRES_USER: postgres
@@ -72,7 +72,7 @@ services:
   # Postgres (auth-service)
   ######################
   auth-db:
-    image: postgres:16-alpine
+    image: *postgres-image
     container_name: pinstack-auth-db
     environment:
       POSTGRES_USER: postgres
@@ -138,7 +138,7 @@ services:
   # Postgres (post-service)
   ######################
   post-db:
-    image: postgres:16-alpine
+    image: *postgres-image
     container_name: pinstack-post-db
     environment:
       POSTGRES_USER: postgres
@@ -206,7 +206,7 @@ services:
   # Postgres (relation-service)
   ######################
   relation-db:
-    image: postgres:16-alpine
+    image: *postgres-image
     container_name: pinstack-relation-db
     environment:
       POSTGRES_USER: postgres
@@ -298,7 +298,7 @@ services:
   # NGINX
   ##################
   nginx:
-    image: nginx:alpine
+    image: nginx:1.31.11-alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb
     container_name: pinstack-nginx
     ports:
       - "80:80"
@@ -313,7 +313,7 @@ services:
   # Kafka (KRaft mode for notifications)
   ##################
   kafka1:
-    image: confluentinc/cp-kafka:latest
+    image: &kafka-image confluentinc/cp-kafka@sha256:aacc720b6b59b90ca1e27676dc4524e45e1cf60ae23fe6a149c7958eac2af3f5
     container_name: pinstack-kafka1
     hostname: kafka1
     ports:
@@ -354,7 +354,7 @@ services:
         max-file: "2"
 
   kafka2:
-    image: confluentinc/cp-kafka:latest
+    image: *kafka-image
     container_name: pinstack-kafka2
     hostname: kafka2
     ports:
@@ -395,7 +395,7 @@ services:
         max-file: "2"
 
   kafka3:
-    image: confluentinc/cp-kafka:latest
+    image: *kafka-image
     container_name: pinstack-kafka3
     hostname: kafka3
     ports:
@@ -439,7 +439,7 @@ services:
   # Kafka Topics Initialization
   ##################
   kafka-topics-init:
-    image: confluentinc/cp-kafka:latest
+    image: *kafka-image
     container_name: pinstack-kafka-topics-init
     depends_on:
       kafka1:
@@ -479,7 +479,7 @@ services:
   # Postgres (notification-service)
   ######################
   notification-db:
-    image: postgres:16-alpine
+    image: *postgres-image
     container_name: pinstack-notification-db
     environment:
       POSTGRES_USER: postgres
@@ -552,7 +552,7 @@ services:
   # Redis (User and Post cache)
   ######################
   redis:
-    image: redis:7-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     networks:
       - pinstack
     healthcheck:
