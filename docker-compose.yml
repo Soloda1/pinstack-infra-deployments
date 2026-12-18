@@ -194,8 +194,6 @@ services:
       - ENV=dev
     networks:
       - pinstack
-    ports:
-      - "50053:50053"
     logging:
       driver: "json-file"
       options:
